@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Package versions follow the rules in [AGENTS.md](AGENTS.md#package-versioning).
 
+## [11.4.1]
+
+### Changed
+
+- Dependencies: `System.Text.Json` moves from `11.0.0` to `11.0.1` to clear NU1903 advisories.
+
+### Fixed
+
+- `AuroraScienceHub.Framework.Http`: `PostAsJsonAsync` and `PutAsJsonAsync` reflection overloads serialize the request
+  body with `DefaultJsonSerializerOptions`, the same settings used for the response, instead of the `System.Net.Http.Json`
+  defaults. Enums serialize as strings, null properties are omitted, and the encoder matches the response path.
+
 ## [11.4.0]
 
 ### Added
@@ -12,13 +24,6 @@ Package versions follow the rules in [AGENTS.md](AGENTS.md#package-versioning).
 - `AuroraScienceHub.Framework.ValueObjects`: `Accounting.IdentityUserId` represents a user identifier assigned by an
   identity provider. It preserves the original nonblank value and serializes as a JSON string, including when used as
   a dictionary key.
-
-### Fixed
-
-- `AuroraScienceHub.Framework.Http`: `PostAsJsonAsync` and `PutAsJsonAsync` reflection overloads serialize the request
-  body with `DefaultJsonSerializerOptions`, the same settings used for the response, instead of the `System.Net.Http.Json`
-  defaults. Enums serialize as strings, null properties are omitted, and the encoder matches the response path.
-- Dependencies: `System.Text.Json` moves from `11.0.0` to `11.0.1` to clear NU1903 advisories.
 
 ## [11.3.0]
 
