@@ -122,7 +122,7 @@ public static class HttpClientExtensions
         TRequest body,
         CancellationToken cancellationToken = default)
     {
-        using var response = await client.PostAsJsonAsync(requestUri, body, cancellationToken).ConfigureAwait(false);
+        using var response = await client.PostAsJsonAsync(requestUri, body, s_options, cancellationToken).ConfigureAwait(false);
 
         return await response.ReadFromJsonOrDefaultAsync<TResponse?>(cancellationToken).ConfigureAwait(false);
     }
@@ -168,7 +168,7 @@ public static class HttpClientExtensions
         TRequest body,
         CancellationToken cancellationToken = default)
     {
-        using var response = await client.PutAsJsonAsync(requestUri, body, cancellationToken).ConfigureAwait(false);
+        using var response = await client.PutAsJsonAsync(requestUri, body, s_options, cancellationToken).ConfigureAwait(false);
 
         return await response.ReadFromJsonOrDefaultAsync<TResponse?>(cancellationToken).ConfigureAwait(false);
     }
